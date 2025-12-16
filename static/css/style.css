@@ -1,0 +1,242 @@
+/* style.css */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #4e73df;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Tata letak utama dashboard */
+main.dashboard {
+  display: flex;
+  flex-wrap: nowrap;
+  max-width: 1350px;
+  margin: 25px auto;
+  padding: 0 20px;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+/* Kiri: video lebih besar */
+.video-section {
+  flex: 1.3;
+  min-width: 500px;
+}
+
+/* Kolom kanan: informasi */
+.info-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Kartu umum */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.half-card {
+  flex: 1;
+}
+
+h2 {
+  margin-top: 0;
+  color: #4e73df;
+}
+
+/* Video Container */
+.video-container {
+  text-align: center;
+}
+
+/* ======== Video Feed ======== */
+#video-feed {
+  width: 100%;
+  max-width: 720px;           /* dari 640px → sedikit lebih besar */
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid #ddd;
+  background: #000;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+#video-feed:hover {
+  transform: scale(1.02);
+}
+
+.video-box {
+  text-align: center;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#video-feed {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid #ddd;
+}
+
+/* ======== Grid Status ======== */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  font-size: 1.1em;
+}
+
+/* ======== Rekomendasi ======== */
+.recommendation-list {
+  list-style: none;
+  padding: 0;
+}
+.recommendation-list li {
+  background: #f8f9fc;
+  padding: 10px;
+  margin: 8px 0;
+  border-left: 4px solid #4e73df;
+  border-radius: 6px;
+}
+
+/* ======== Tabel Riwayat ======== */
+.table-container {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+th {
+  background: #4e73df;
+  color: white;
+}
+tr:nth-child(even) {
+  background: #f8f9fc;
+}
+
+.history-section {
+  max-width: 1350px;
+  margin: 20px auto 40px;
+  padding: 0 20px;
+}
+
+.rec-box {
+    padding: 10px;
+    border-left: 4px solid #00aaff;
+    margin-bottom: 10px;
+    background: #f7faff;
+}
+
+
+/* ======== Footer ======== */
+footer {
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9em;
+  background: #f1f1f1;
+  margin-top: 30px;
+  border-top: 1px solid #ddd;
+}
+
+/* ====== NAVBAR STYLE ====== */
+
+.navbar {
+    width: 100%;
+    background: #1f2937; /* abu gelap */
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    border-bottom: 3px solid #3b82f6; /* biru */
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-menu li a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.25s;
+}
+
+.nav-menu li a:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+.nav-menu li a.active {
+    background: #2563eb; /* biru lebih gelap */
+    font-weight: 600;
+}
+
+/* ====== RESPONSIVE NAVBAR ====== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .nav-menu li a {
+        font-size: 15px;
+        padding: 6px 10px;
+    }
+}
+
+
+/* ======== Responsif ======== */
+@media (max-width: 900px) {
+   main.dashboard {
+    flex-direction: column;
+  }
+  .video-section, .info-section {
+    width: 100%;
+  }
+  .video-section, .info-section {
+    flex: 1 1 100%;
+  }
+  #video-feed {
+    max-width: 100%;
+    width: 100%;
+  }
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+        <main class="dashboard">
+
+            <!-- Kiri: Video -->
+            <section class="video-section">
+                <h2>🎥 Live Kamera</h2>
+                <div class="video-box">
+                    <img id="video-feed" src="{{ url_for('video_feed') }}" alt="Live Feed">
+                </div>
+            </section>
+
+            <!-- Kanan -->
+            <section class="info-section">
+                <h2> Data Status Kesehatan</h2>
+
+                <div class="card half-card">
+                    <h2>📊 Status Kesehatan</h2>
+                    <div id="health-status" class="loading">Memuat...</div>
+                </div>
+
+                <div class="card half-card">
+                    <h2>💡 Rekomendasi</h2>
+                    <div id="recommendations" class="loading">Memuat...</div>
+                </div>
+            </section>
+
+        </main>
+
+
+{% endblock %}

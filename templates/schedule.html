@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <div class="container">
+        <h1>🥣 Input Jadwal Makan & Minum Hewan</h1>
+
+        <div class="card">
+            <form action="/save_schedule" method="POST">
+                <label>Jenis Hewan:</label>
+                <input type="text" name="jenis_hewan" required>
+
+                <label>Jam Makan / Minum:</label>
+                <input type="time" name="waktu" required>
+
+                <label>Keterangan:</label>
+                <textarea name="keterangan" required></textarea>
+
+                <button type="submit">Simpan</button>
+            </form>
+        </div>
+    </div>
+    <script>
+    async function loadSchedule() {
+        let req = await fetch("/get_schedule");
+        let data = await req.json();
+
+        let html = "<table><tr><th>Hewan</th><th>Waktu</th><th>Keterangan</th><th>Tanggal</th></tr>";
+
+        data.forEach(j => {
+            html += `
+                <tr>
+                    <td>${j.jenis_hewan}</td>
+                    <td>${j.waktu}</td>
+                    <td>${j.keterangan}</td>
+                    <td>${j.tanggal}</td>
+                </tr>
+            `;
+        });
+
+        html += "</table>";
+
+        document.body.insertAdjacentHTML("beforeend", html);
+    }
+
+    loadSchedule();
+    </script>
+
+{% endblock %}

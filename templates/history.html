@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+        <h1>📋 Riwayat Deteksi Hewan</h1>
+        <div class="card">
+            <div id="history-data" class="loading">Memuat...</div>
+        </div>
+
+
+<script>
+    async function loadHistory() {
+        let req = await fetch("/get_detection_history");
+        let data = await req.json();
+
+        let html = `
+            <table>
+                <tr>
+                    <th>Jenis Hewan</th>
+                    <th>Tanggal</th>
+                    <th>Status Akhir</th>
+                    <th>% Sehat</th>
+                    <th>% Kurang Sehat</th>
+                    <th>% Sakit</th>
+                    <th>Gambar</th>
+                </tr>
+        `;
+
+        data.forEach(d => {
+            html += `
+                <tr>
+                    <td>${d.jenis_hewan}</td>
+                    <td>${d.tanggal}</td>
+                    <td>${d.status_final}</td>
+                    <td>${d.persentase_sehat.toFixed(1)}%</td>
+                    <td>${d.persentase_kurang_sehat.toFixed(1)}%</td>
+                    <td>${d.persentase_sakit.toFixed(1)}%</td>
+                    <td>
+                        ${d.path_gambar ? `<img src="/${d.path_gambar}" width="80">` : '—'}
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += "</table>";
+        document.getElementById("history-data").innerHTML = html;
+    }
+
+    loadHistory();
+</script>
+
+{% endblock %}
